@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: outage_prediction_db
+    environment:
+      POSTGRES_USER: outage_user
+      POSTGRES_PASSWORD: outage_password
+      POSTGRES_DB: outage_prediction
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U outage_user"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # FastAPI Application
+  app:
+    build: .
+    container_name: outage_prediction_app
+    environment:
+      DATABASE_URL: postgresql://outage_user:outage_password@postgres:5432/outage_prediction
+      AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY}
+      AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
+      AZURE_OPENAI_DEPLOYMENT: ${AZURE_OPENAI_DEPLOYMENT}
+      SITE24X7_API_KEY: ${SITE24X7_API_KEY}
+      DEBUG: "False"
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./logs:/app/logs
+      - ./models:/app/models
+    command: >
+      sh -c "python -c 'from src.database.database import create_all_tables; create_all_tables()' &&
+             uvicorn main:app --host 0.0.0.0 --port 8000 --workers 4"
+
+  # Redis Cache (Optional - for caching)
+  redis:
+    image: redis:7-alpine
+    container_name: outage_prediction_cache
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+
+networks:
+  default:
+    name: outage_prediction_network

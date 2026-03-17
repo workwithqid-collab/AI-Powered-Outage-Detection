@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Outage Prediction System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/rca-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-chart-line"></i> AI-Powered Outage Prediction System</h1>
+            <div class="status-indicator">
+                <span id="system-status" class="status-online">
+                    <i class="fas fa-circle"></i> System Online
+                </span>
+            </div>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab(event,'dashboard')">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </button>
+            <button class="tab-btn" onclick="showTab(event,'resources')">
+                <i class="fas fa-layers"></i> Resources by Category
+            </button>
+            <button class="tab-btn" onclick="showTab(event,'monitors')">
+                <i class="fas fa-server"></i> All Monitors
+            </button>
+            <button class="tab-btn" onclick="showTab(event,'predictions')">
+                <i class="fas fa-brain"></i> Predictions
+            </button>
+            <button class="tab-btn" onclick="showTab(event,'critical')">
+                <i class="fas fa-exclamation-triangle"></i> Critical Resources
+            </button>
+            <button class="tab-btn" onclick="showTab(event,'reports')">
+                <i class="fas fa-file-alt"></i> Reports
+            </button>
+        </nav>
+
+        <main>
+            <!-- Dashboard Tab -->
+            <div id="dashboard-tab" class="tab-content active">
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <h3><i class="fas fa-server"></i> Total Monitors</h3>
+                        <div class="metric" id="total-monitors">0</div>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fas fa-exclamation-triangle"></i> Active Predictions</h3>
+                        <div class="metric" id="active-predictions">0</div>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fas fa-chart-bar"></i> Reports Generated</h3>
+                        <div class="metric" id="total-reports">0</div>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fas fa-clock"></i> Last Sync</h3>
+                        <div class="metric" id="last-sync">Never</div>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-primary" onclick="syncMonitors()">
+                        <i class="fas fa-sync"></i> Sync Monitors
+                    </button>
+                    <button class="btn btn-secondary" onclick="runPredictions()">
+                        <i class="fas fa-brain"></i> Run Predictions
+                    </button>
+                    <button class="btn btn-info" onclick="generateReport()">
+                        <i class="fas fa-file-alt"></i> Generate Report
+                    </button>
+                </div>
+
+                <div class="recent-activity">
+                    <h3>Recent Activity</h3>
+                    <div id="activity-log" class="activity-log">
+                        <div class="activity-item">
+                            <i class="fas fa-info-circle"></i>
+                            System initialized successfully
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resources by Category Tab -->
+            <div id="resources-tab" class="tab-content">
+                <div class="resources-header">
+                    <h2><i class="fas fa-folder-open"></i> Resources Organized by Category</h2>
+                    <p style="color: #7f8c8d; margin-bottom: 20px;">View and manage all resources grouped by their category for better organization and monitoring.</p>
+                </div>
+                
+                <div id="category-summary" class="category-summary-grid">
+                    <!-- Category cards will be loaded here -->
+                </div>
+                
+                <div id="category-details" style="margin-top: 30px;">
+                    <!-- Detailed resources for selected category will be shown here -->
+                </div>
+            </div>
+
+            <!-- Monitors Tab --> 
+            <div id="monitors-tab" class="tab-content">
+                <div class="monitors-controls">
+                    <h2>All Monitors</h2>
+                    
+                    <div class="search-box" style="margin-bottom: 20px;">
+                        <input type="text" id="monitor-search" placeholder="Search by name, URL, or type..." 
+                               style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px;"
+                               onkeyup="filterAndSearchMonitors()">
+                        <small style="color: #6c757d; display: block; margin-top: 5px;">
+                            <i class="fas fa-info-circle"></i> Search is applied in real-time across all loaded monitors
+                        </small>
+                    </div>
+                    
+                    <div class="filter-controls" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px;">
+                        <div class="filter-group">
+                            <label for="category-filter"><i class="fas fa-layer-group"></i> Category:</label>
+                            <select id="category-filter" onchange="filterAndSearchMonitors()">
+                                <option value="">All Categories</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="status-filter"><i class="fas fa-heart"></i> Status:</label>
+                            <select id="status-filter" onchange="filterAndSearchMonitors()">
+                                <option value="">All Status</option>
+                                <option value="up">Up</option>
+                                <option value="down">Down</option>
+                                <option value="trouble">Trouble</option>
+                                <option value="suspended">Suspended</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="type-filter"><i class="fas fa-cube"></i> Type:</label>
+                            <select id="type-filter" onchange="filterAndSearchMonitors()">
+                                <option value="">All Types</option>
+                                <option value="website">Website</option>
+                                <option value="api">API</option>
+                                <option value="server">Server</option>
+                                <option value="database">Database</option>
+                                <option value="ping">Ping</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="sync-legend">
+                        <span class="legend-item"><span class="legend-dot legend-up"></span> Synced recently</span>
+                        <span class="legend-item"><span class="legend-dot legend-warning"></span> Sync warning</span>
+                        <span class="legend-item"><span class="legend-dot legend-down"></span> Not synced / stale</span>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table id="monitors-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Response Time</th>
+                                <th>Availability</th>
+                                <th>Last Synced</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="monitors-tbody">
+                            <tr>
+                                <td colspan="8" class="loading">Loading monitors...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Predictions Tab -->
+            <div id="predictions-tab" class="tab-content">
+                <div class="table-container">
+                    <table id="predictions-table">
+                        <thead>
+                            <tr>
+                                <th>Monitor</th>
+                                <th>Confidence</th>
+                                <th>Predicted Time</th>
+                                <th>Risk Level</th>
+                                <th>Analysis</th>
+                                <th>Created</th>
+                            </tr>
+                        </thead>
+                        <tbody id="predictions-tbody">
+                            <tr>
+                                <td colspan="6" class="loading">Loading predictions...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Critical Resources Tab -->
+            <div id="critical-tab" class="tab-content">
+                <div class="table-container">
+                    <table id="critical-table">
+                        <thead>
+                            <tr>
+                                <th>Resource</th>
+                                <th>Status</th>
+                                <th>Risk Score</th>
+                                <th>Risk Level</th>
+                                <th>Contributing Factors</th>
+                                <th>Metrics Summary</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="critical-tbody">
+                            <tr>
+                                <td colspan="7" class="loading">Loading critical resources...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Reports Tab -->
+            <div id="reports-tab" class="tab-content">
+                <div class="table-container">
+                    <table id="reports-table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Type</th>
+                                <th>Period</th>
+                                <th>Generated</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reports-tbody">
+                            <tr>
+                                <td colspan="5" class="loading">Loading reports...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for detailed views -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="/static/js/rca-module.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

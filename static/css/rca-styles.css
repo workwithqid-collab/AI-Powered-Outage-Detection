@@ -1,0 +1,662 @@
+/**
+ * Root Cause Analysis (RCA) Styles
+ * Matches Site24x7 dashboard design aesthetic
+ */
+
+/* ==================== RCA Main Container ==================== */
+#rca-section {
+    background: linear-gradient(135deg, #f5f5f5 0%, #fafafa 100%);
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.rca-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.rca-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a1a1a;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.last-sync-info {
+    font-size: 13px;
+    color: #666;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f0f0f0;
+    padding: 6px 12px;
+    border-radius: 4px;
+}
+
+.last-sync-info i {
+    animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ==================== RCA Section Cards ==================== */
+.rca-detail-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+    gap: 16px;
+}
+
+.rca-section-card {
+    background: white;
+    border-radius: 6px;
+    padding: 16px;
+    border-left: 4px solid #1976d2;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease;
+}
+
+.rca-section-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.rca-section-card h4 {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ==================== Root Cause Section ==================== */
+.root-cause-section {
+    border-left-color: #d32f2f;
+    grid-column: 1 / -1;
+}
+
+.rca-root-cause {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cause-category {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cause-badge {
+    background: linear-gradient(135deg, #ff6f00 0%, #f57c00 100%);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.cause-description p {
+    background: #fffbf0;
+    padding: 10px;
+    border-radius: 4px;
+    margin: 8px 0 0 0;
+    color: #333;
+    line-height: 1.5;
+}
+
+/* ==================== Impact Section ==================== */
+.impact-section {
+    border-left-color: #d32f2f;
+}
+
+.impact-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+}
+
+.impact-item {
+    background: #f5f5f5;
+    padding: 10px;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.metric-label {
+    display: block;
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 4px;
+}
+
+.metric-value {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+/* ==================== Metrics Grid ==================== */
+.metrics-section {
+    grid-column: 1 / -1;
+    border-left-color: #0288d1;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+}
+
+.metric-card {
+    background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+    padding: 12px;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.metric-card label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #666;
+    margin-bottom: 6px;
+}
+
+.metric-card span {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1976d2;
+}
+
+/* ==================== Grid Layout ==================== */
+.rca-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+}
+
+.rca-item {
+    background: #f5f5f5;
+    padding: 10px;
+    border-radius: 4px;
+}
+
+.rca-item label {
+    display: block;
+    font-size: 12px;
+    color: #666;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.rca-item span {
+    display: block;
+    font-size: 14px;
+    color: #1a1a1a;
+    font-weight: 500;
+}
+
+/* ==================== Status Badges ==================== */
+.status-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status-resolved,
+.status-cleared {
+    background: #c8e6c9;
+    color: #2e7d32;
+}
+
+.status-ongoing,
+.status-in-progress {
+    background: #fff3e0;
+    color: #e65100;
+}
+
+.status-unknown {
+    background: #e0e0e0;
+    color: #424242;
+}
+
+/* ==================== Severity Levels ==================== */
+.severity-critical {
+    color: #d32f2f !important;
+    font-weight: 700;
+    background: #ffebee;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.severity-high {
+    color: #f57c00 !important;
+    font-weight: 700;
+    background: #fff3e0;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.severity-medium {
+    color: #fbc02d !important;
+    font-weight: 700;
+    background: #fffde7;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.severity-low {
+    color: #388e3c !important;
+    font-weight: 700;
+    background: #e8f5e9;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+/* ==================== Timeline ==================== */
+.rca-section-card {
+    grid-column: 1 / -1;
+}
+
+.rca-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.timeline-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px;
+    background: #f5f5f5;
+    border-radius: 4px;
+}
+
+.timeline-item i {
+    margin-top: 2px;
+    font-size: 16px;
+}
+
+.timeline-item div {
+    flex: 1;
+}
+
+.timeline-item strong {
+    display: block;
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 2px;
+}
+
+.timeline-item div:last-child {
+    color: #1a1a1a;
+    font-size: 14px;
+}
+
+/* ==================== Lists ==================== */
+.factors-list,
+.preventive-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.factors-list li,
+.preventive-list li {
+    padding: 8px 0 8px 24px;
+    position: relative;
+    font-size: 14px;
+    color: #333;
+    line-height: 1.5;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.factors-list li:last-child,
+.preventive-list li:last-child {
+    border-bottom: none;
+}
+
+.factors-list i,
+.preventive-list i {
+    position: absolute;
+    left: 0;
+    color: #ff6f00;
+    font-size: 12px;
+}
+
+.preventive-list i {
+    color: #4caf50;
+}
+
+.resolution-list {
+    list-style: decimal;
+    padding-left: 20px;
+    margin: 8px 0;
+    color: #333;
+}
+
+.resolution-list li {
+    margin-bottom: 6px;
+    line-height: 1.5;
+}
+
+/* ==================== Resolution Section ==================== */
+.resolution-section {
+    border-left-color: #4caf50;
+    grid-column: 1 / -1;
+}
+
+.resolution-details p {
+    margin: 8px 0 0 0;
+    font-size: 14px;
+    color: #333;
+}
+
+/* ==================== Preventive Section ==================== */
+.preventive-section {
+    border-left-color: #4caf50;
+    grid-column: 1 / -1;
+}
+
+/* ==================== Recurring Warning ==================== */
+.recurring-warning {
+    border-left-color: #ff6f00;
+    background: #fff8f0;
+    grid-column: 1 / -1;
+}
+
+.recurring-warning p {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* ==================== RCA History ==================== */
+.rca-history {
+    grid-column: 1 / -1;
+    background: white;
+    border-radius: 6px;
+    padding: 16px;
+    margin-top: 16px;
+    border-left: 4px solid #2196f3;
+}
+
+.rca-history h4 {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+.rca-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rca-history-item {
+    background: #f9f9f9;
+    border-left: 3px solid #666;
+    padding: 10px;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.rca-history-item.severity-critical {
+    border-left-color: #d32f2f;
+    background: #ffebee;
+}
+
+.rca-history-item.severity-high {
+    border-left-color: #f57c00;
+    background: #fff3e0;
+}
+
+.rca-history-item.severity-medium {
+    border-left-color: #fbc02d;
+    background: #fffde7;
+}
+
+.rca-history-item.severity-low {
+    border-left-color: #388e3c;
+    background: #e8f5e9;
+}
+
+.history-item-header {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.history-item-number {
+    background: rgba(0, 0, 0, 0.1);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-weight: 600;
+    font-size: 11px;
+}
+
+.history-item-type {
+    font-weight: 600;
+    flex: 1;
+}
+
+.history-item-time {
+    color: #666;
+    font-size: 12px;
+}
+
+.history-item-cause {
+    color: #555;
+    margin-bottom: 4px;
+}
+
+.history-item-duration {
+    color: #888;
+    font-size: 12px;
+}
+
+/* ==================== Recurring Patterns ==================== */
+.rca-patterns {
+    grid-column: 1 / -1;
+    background: white;
+    border-radius: 6px;
+    padding: 16px;
+    margin-top: 16px;
+    border-left: 4px solid #9c27b0;
+}
+
+.rca-patterns h4 {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+.recurring-patterns-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+}
+
+.pattern-card {
+    background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+    border-radius: 4px;
+    padding: 12px;
+    border: 1px solid #ce93d8;
+}
+
+.pattern-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.pattern-cause {
+    color: #6a1b9a;
+    font-size: 13px;
+    background: white;
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+.pattern-frequency {
+    background: white;
+    color: #6a1b9a;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.pattern-metrics {
+    font-size: 12px;
+    color: #404040;
+    margin-bottom: 8px;
+}
+
+.pattern-metrics div {
+    margin-bottom: 4px;
+}
+
+.recent-incidents {
+    background: white;
+    padding: 6px;
+    border-radius: 3px;
+    font-size: 11px;
+    color: #555;
+}
+
+.recent-incidents strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #6a1b9a;
+}
+
+/* ==================== Responsive Design ==================== */
+@media (max-width: 768px) {
+    .rca-detail-container {
+        grid-template-columns: 1fr;
+    }
+
+    .rca-header {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+
+    .last-sync-info {
+        justify-content: center;
+    }
+
+    .impact-metrics,
+    .metrics-grid,
+    .rca-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .recurring-patterns-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    #rca-section {
+        padding: 12px;
+    }
+
+    .rca-section-card {
+        padding: 12px;
+    }
+
+    .impact-metrics,
+    .metrics-grid,
+    .rca-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .history-item-header {
+        flex-direction: column;
+        gap: 4px;
+    }
+}
+
+/* ==================== Loading & Empty States ==================== */
+.rca-loading {
+    text-align: center;
+    padding: 40px 20px;
+    color: #666;
+}
+
+.rca-loading::before {
+    content: '⏳';
+    display: block;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.rca-empty {
+    text-align: center;
+    padding: 40px 20px;
+    background: #fafafa;
+    border-radius: 6px;
+    color: #999;
+}
+
+.rca-empty::before {
+    content: '📋';
+    display: block;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+/* ==================== Animations ==================== */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.rca-section-card {
+    animation: slideIn 0.3s ease;
+}
+
+/* ==================== Print Styles ==================== */
+@media print {
+    .rca-header {
+        border-bottom: 2px solid #000;
+    }
+
+    .rca-section-card {
+        border-left: 2px solid #000;
+        page-break-inside: avoid;
+    }
+}
