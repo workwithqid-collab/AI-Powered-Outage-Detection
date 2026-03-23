@@ -187,7 +187,7 @@ AZURE_OPENAI_DEPLOYMENT=gpt-4
 SITE24X7_API_KEY=your_key
 
 # Database
-DATABASE_URL=postgresql://user:password@localhost:5432/outage_prediction
+DATABASE_URL=postgresql://user:password
 
 # Monitoring
 MONITORING_INTERVAL_SECONDS=300  # 5 minutes
